@@ -23,6 +23,7 @@
 
 <p align="center">
   <a href="./LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-d22128.svg" /></a>
+  <a href="https://github.com/boommanpro/json4u/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/boommanpro/json4u/actions/workflows/ci.yml/badge.svg" /></a>
   <a href="https://boommanpro.github.io/json4u/"><img alt="Demo: GitHub Pages" src="https://img.shields.io/badge/demo-GitHub%20Pages-2ea44f?logo=github" /></a>
   <img alt="GitHub stars" src="https://img.shields.io/github/stars/boommanpro/json4u?logo=github" />
   <img alt="Based on loggerhead/json4u" src="https://img.shields.io/badge/based%20on-loggerhead%2Fjson4u-4c8bf5?logo=github" />
