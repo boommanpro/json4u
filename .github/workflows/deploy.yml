@@ -14,15 +14,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # pnpm 版本从 package.json 的 packageManager 字段读取，避免两边对不上
+      - uses: pnpm/action-setup@v4
+
       - uses: actions/setup-node@v4
         with:
-          node-version: 18
-
-      # 新增 pnpm 安装步骤
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v2
-        with:
-          version: 9.12.0  # 指定 pnpm 版本，建议与本地一致
+          node-version: 22
+          cache: pnpm
 
       - name: Install dependencies And Build
         run: pnpm install --frozen-lockfile
