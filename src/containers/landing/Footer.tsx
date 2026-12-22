@@ -24,41 +24,22 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="flex h-12 items-center justify-center w-full border-t">
-      <div className="flex items-center w-full max-w-page-header md:px-8 px-4 gap-x-8 text-xs text-slate-500">
-        <div className="flex items-center gap-2">
+    <footer className="flex sm:h-12 min-h-12 py-4 sm:py-0 items-center justify-center w-full border-t">
+      <div className="flex flex-col sm:flex-row items-center w-full max-w-page-header sm:px-8 px-4 gap-y-3 sm:gap-x-8 text-xs text-slate-500">
+        <div className="flex items-center gap-2 shrink-0">
           <Logo className="w-[20px] h-[20px] text-slate-500" />
-          <span>{"© 2025 JSON For You"}</span>
+          <span className="whitespace-nowrap">{`© ${new Date().getFullYear()} JSON For You`}</span>
         </div>
-        <Legal />
-        {isCN && <Upyun />}
-        <div className="ml-auto lg:flex hidden gap-8">
+        <div className="flex items-center gap-4 sm:gap-8 sm:ml-0">
+          <Legal />
+        </div>
+        <div className="flex flex-wrap justify-center items-center gap-4 sm:gap-8 sm:ml-auto">
           {items.map((item, i) => (
             <FooterLink key={i} title={item.title} href={item.href} />
           ))}
         </div>
       </div>
     </footer>
-  );
-}
-
-function Upyun() {
-  return (
-    <FooterLink
-      nofollow
-      href="https://www.upyun.com/?utm_source=lianmeng&utm_medium=referral"
-      title={
-        <div className="inline-flex items-center justify-center h-6">
-          <span className="flex">{"本网站由"}</span>
-          <img
-            src="https://o.json4u.cn/upyun-logo.png"
-            className="h-full px-0.5 mx-0.5 bg-blue-500"
-            alt="又拍云 logo"
-          />
-          <span>{"提供CDN加速/云存储服务"}</span>
-        </div>
-      }
-    />
   );
 }
 

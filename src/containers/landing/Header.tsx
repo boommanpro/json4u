@@ -11,7 +11,6 @@ import { useTranslations } from "next-intl";
 export default function Header() {
   const t = useTranslations("Home");
   const items = [
-    // { href: "/#pricing", title: t("Pricing") },
     { href: "/tutorial", title: t("Tutorial") },
     { href: "/changelog", title: t("Changelog") },
   ];

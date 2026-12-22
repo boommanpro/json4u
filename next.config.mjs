@@ -12,19 +12,13 @@ import path from "path";
 const jiti = createJiti(fileURLToPath(import.meta.url));
 jiti("./src/lib/env");
 
-const isDev = process.env.NODE_ENV === "development";
 const isCN = /\.cn(:3000)?$/.test(process.env.NEXT_PUBLIC_APP_URL);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-/** @type {import("next").NextConfig} */
-const isGithubActions = process.env.GITHUB_ACTIONS || false;
-let assetPrefix = "";
-let basePath = "";
 
-// 去掉 `<owner>/`
+// GitHub Pages 项目站点挂在 `/<repo>/` 下
 const repo = "json4u";
-
-assetPrefix = `/${repo}/`;
-basePath = `/${repo}`;
+const assetPrefix = `/${repo}/`;
+const basePath = `/${repo}`;
 
 /** @type {import("next").NextConfig} */
 const nextConfig = {
@@ -45,17 +39,11 @@ const nextConfig = {
       "lucide-react",
       "monaco-editor",
       "@xyflow/react",
-      "@supabase/auth-ui-react",
-      "@supabase/auth-ui-shared",
-      "@supabase/supabase-js",
-      "@sentry/react",
-      "@sentry/nextjs",
-      "@sentry/utils",
       "zod",
       "usehooks-ts",
     ],
   },
-  webpack(config, { dev, isServer, webpack }) {
+  webpack(config, { isServer }) {
     if (!isServer) {
       config.resolve.fallback = { fs: false };
       config.resolve.alias = {
@@ -65,13 +53,6 @@ const nextConfig = {
       config.output.webassemblyModuleFilename = "static/wasm/[modulehash].wasm";
       // can't use experiments
       // config.experiments = { asyncWebAssembly: true };
-
-      config.plugins.push(
-        new webpack.DefinePlugin({
-          __RRWEB_EXCLUDE_IFRAME__: true,
-          __RRWEB_EXCLUDE_SHADOW_DOM__: true,
-        }),
-      );
     }
 
     return config;
