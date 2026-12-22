@@ -365,5 +365,3 @@ export class EditorWrapper {
     return this.scrolling && getStatusState().enableSyncScroll;
   }
 }
-
-

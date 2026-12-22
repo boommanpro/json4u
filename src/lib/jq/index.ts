@@ -8,10 +8,11 @@ let CLI: unknown = null;
  */
 export async function init() {
   // 获取basePath
-  const basePath = typeof window !== "undefined" ? 
-    // @ts-ignore
-    (window.__NEXT_DATA__?.basePath || "") : 
-    "";
+  const basePath =
+    typeof window !== "undefined"
+      ? // @ts-ignore
+        window.__NEXT_DATA__?.basePath || ""
+      : "";
 
   CLI = await new Aioli(
     [

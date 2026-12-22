@@ -1,11 +1,11 @@
-import { useSearchParams } from "next/navigation";
 import { useEffect } from "react";
+import { useSearchParams } from "next/navigation";
 import { setupGlobalGraphStyle } from "@/lib/graph/style";
 import { setupGlobalTableStyle } from "@/lib/table/style";
 import { px2num } from "@/lib/utils";
 import { type MyWorker } from "@/lib/worker/worker";
-import { useConfigFromCookies } from "@/stores/hook";
 import { useEditorStore } from "@/stores/editorStore";
+import { useConfigFromCookies } from "@/stores/hook";
 import { useStatusStore } from "@/stores/statusStore";
 import { wrap } from "comlink";
 
@@ -97,11 +97,14 @@ function useInitial() {
     if (data && mainEditor) {
       if (data === "copyFromClipboard") {
         // 从剪贴板读取数据
-        navigator.clipboard.readText().then(text => {
-          mainEditor.parseAndSet(text);
-        }).catch(err => {
-          console.error("Failed to read from clipboard:", err);
-        });
+        navigator.clipboard
+          .readText()
+          .then((text) => {
+            mainEditor.parseAndSet(text);
+          })
+          .catch((err) => {
+            console.error("Failed to read from clipboard:", err);
+          });
       } else {
         mainEditor.parseAndSet(data);
       }
